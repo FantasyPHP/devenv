@@ -211,7 +211,11 @@ in
     };
 
     enterShell = ''
-      if [ ! -d vendor ]; then composer install; fi
+      # vendor/autoload.php rather than vendor/: a partial install leaves the
+      # directory in place without an autoloader, and a directory check calls
+      # that healthy. myfantasyleague sat in exactly that state, with rector
+      # and phpunit both failing on every run and the shell never repairing it.
+      if [ ! -f vendor/autoload.php ]; then composer install; fi
 
       figlet "${cfg.name}"
     '';
