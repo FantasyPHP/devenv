@@ -1,9 +1,9 @@
 # fantasyphp/devenv
 
 The shared [devenv](https://devenv.sh) module behind the fantasyphp PHP API
-clients — [fantasypros-php](https://github.com/FantasyPHP/fantasypros-php),
-[myfantasyleague-php](https://github.com/FantasyPHP/myfantasyleague-php) and
-whatever comes next.
+clients — [fantasypros](https://github.com/FantasyPHP/fantasypros),
+[myfantasyleague](https://github.com/FantasyPHP/myfantasyleague) and whatever
+comes next.
 
 Each client used to carry its own copy of the same `devenv.nix`, `pint.json`,
 `cliff.toml`, `release.sh` and CI workflow. They live here now, so a change to
