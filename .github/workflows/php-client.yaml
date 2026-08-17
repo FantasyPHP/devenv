@@ -1,0 +1,70 @@
+# The shared CI for every fantasyphp PHP client.
+#
+# GitHub reads workflows from the committed tree, so this is the one piece of
+# shared configuration the devenv module cannot deliver as a generated file.
+# Clients commit a thin caller instead:
+#
+#   jobs:
+#     ci:
+#       uses: FantasyPHP/devenv/.github/workflows/php-client.yaml@main
+#
+# Both jobs run inside the client's own devenv shell, so the toolchain comes
+# from the module rather than from anything pinned here.
+name: php-client
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Set up devenv cache
+        uses: cachix/cachix-action@v17
+        with:
+          name: devenv
+
+      - name: Install devenv
+        run: nix profile install nixpkgs#devenv
+
+      - name: Lint
+        run: devenv shell ci-lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Set up devenv cache
+        uses: cachix/cachix-action@v17
+        with:
+          name: devenv
+
+      - name: Install devenv
+        run: nix profile install nixpkgs#devenv
+
+      - name: Test
+        run: devenv shell ci-test
